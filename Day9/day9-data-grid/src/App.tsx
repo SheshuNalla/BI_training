@@ -1,6 +1,7 @@
-import EmployeeTable from "./components/employees/EmployeeTable";
-import EmployeeCharts from "./components/dashboard/EmployeeCharts"
-
+import {
+  EmployeeTable,
+  EmployeeCharts,
+} from "./features/employees";
 function App() {
   return (
     <div className="min-h-screen bg-slate-50 p-8">

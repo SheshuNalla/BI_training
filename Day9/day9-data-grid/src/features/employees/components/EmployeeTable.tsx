@@ -1,89 +1,110 @@
+
 import {
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
   getSortedRowModel,
-  useReactTable
+  useReactTable,
 } from "@tanstack/react-table";
+
 import {
   ArrowUp,
   ArrowDown,
   ArrowUpDown,
 } from "lucide-react";
 
+import type {
+  ColumnFiltersState,
+  SortingState,
+} from "@tanstack/react-table";
 
-import EmptyState from "../ui/EmptyState";
-import CommandPalette from "../ui/CommandPalette";
-import type {ColumnFiltersState, SortingState } from "@tanstack/react-table";
-import type { Employee } from "../../types/employee";
+import EmptyState from "../../../components/ui/EmptyState";
+import CommandPalette from "../../../components/ui/CommandPalette";
+import EmployeeTableSkeleton from "../../../components/ui/EmployeeTableSkeleton";
+
 import { columns } from "./EmployeeColumns";
-import { useEffect, useState } from "react";
-import { getEmployees } from "../../lib/employeeApi";
+import { useEmployees } from "../hooks/useEmployees";
+import { useState } from "react";
+
 function EmployeeTable() {
-
-  const [data, setData] = useState<Employee[]>([]);
-  const [total, setTotal] = useState(0);
-
+  // Pagination state
   const [pagination, setPagination] = useState({
     pageIndex: 0,
     pageSize: 5,
   });
+
+  // Sorting and filtering states
   const [sorting, setSorting] = useState<SortingState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [columnFilters, setColumnFilters] =
+    useState<ColumnFiltersState>([]);
 
-  useEffect(() => {
-    const limit = pagination.pageSize;
-    const offset = pagination.pageIndex * limit;
+  // Fetch employees through the custom hook
+  const { data, total, isLoading, error } =
+    useEmployees(pagination);
 
-    const response = getEmployees(limit, offset);
-
-    setData(response.data);
-    setTotal(response.total);
-  }, [pagination]);
-
+  // TanStack Table configuration
   const table = useReactTable({
-  data,
-  columns,
+    data,
+    columns,
 
-  state: {
-    sorting,
-    globalFilter,
-    columnFilters,
-    pagination,
-  },
+    state: {
+      sorting,
+      globalFilter,
+      columnFilters,
+      pagination,
+    },
 
-  onSortingChange: setSorting,
-  onGlobalFilterChange: setGlobalFilter,
-  onColumnFiltersChange: setColumnFilters,
-  onPaginationChange: setPagination,
+    onSortingChange: setSorting,
+    onGlobalFilterChange: setGlobalFilter,
+    onColumnFiltersChange: setColumnFilters,
+    onPaginationChange: setPagination,
 
-  getCoreRowModel: getCoreRowModel(),
-  getSortedRowModel: getSortedRowModel(),
-  getFilteredRowModel: getFilteredRowModel(),
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
 
-  manualPagination: true,
-  pageCount: Math.ceil(total / pagination.pageSize),
-});
-  
+    manualPagination: true,
+    pageCount: Math.ceil(total / pagination.pageSize),
+  });
+
+  // Loading state
+  if (isLoading) {
+    return <EmployeeTableSkeleton />;
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <p className="p-6 text-red-500">
+        {error}
+      </p>
+    );
+  }
 
   return (
     <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
 
+      {/* Command Palette */}
       <CommandPalette
         onSearch={(value) => {
           setGlobalFilter(value);
+          setPagination((prev) => ({ ...prev, pageIndex: 0 }));
         }}
         onStatusFilter={(value) => {
           table.getColumn("status")?.setFilterValue(value);
+          setPagination((prev) => ({ ...prev, pageIndex: 0 }));
         }}
         onClear={() => {
           setGlobalFilter("");
           table.resetColumnFilters();
+          setPagination((prev) => ({ ...prev, pageIndex: 0 }));
         }}
       />
 
       <div className="overflow-x-auto">
+
+        {/* Search and Filters */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
           {/* Global Search */}
@@ -91,7 +112,13 @@ function EmployeeTable() {
             type="text"
             placeholder="Search employees..."
             value={globalFilter}
-            onChange={(e) => setGlobalFilter(e.target.value)}
+            onChange={(e) => {
+              setGlobalFilter(e.target.value);
+              setPagination((prev) => ({
+                ...prev,
+                pageIndex: 0,
+              }));
+            }}
             className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500 sm:max-w-sm"
           />
 
@@ -102,13 +129,15 @@ function EmployeeTable() {
               value={
                 (table.getColumn("department")?.getFilterValue() as string) ?? "all"
               }
-              onChange={(e) =>
-                table
-                  .getColumn("department")
-                  ?.setFilterValue(
-                    e.target.value === "all" ? undefined : e.target.value
-                  )
-              }
+              onChange={(e) => {
+                table.getColumn("department")?.setFilterValue(
+                  e.target.value === "all" ? undefined : e.target.value
+                );
+                setPagination((prev) => ({
+                  ...prev,
+                  pageIndex: 0,
+                }));
+              }}
               className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm"
             >
               <option value="all">All Departments</option>
@@ -124,13 +153,15 @@ function EmployeeTable() {
               value={
                 (table.getColumn("status")?.getFilterValue() as string) ?? "all"
               }
-              onChange={(e) =>
-                table
-                  .getColumn("status")
-                  ?.setFilterValue(
-                    e.target.value === "all" ? undefined : e.target.value
-                  )
-              }
+              onChange={(e) => {
+                table.getColumn("status")?.setFilterValue(
+                  e.target.value === "all" ? undefined : e.target.value
+                );
+                setPagination((prev) => ({
+                  ...prev,
+                  pageIndex: 0,
+                }));
+              }}
               className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm"
             >
               <option value="all">All Statuses</option>
@@ -145,6 +176,10 @@ function EmployeeTable() {
               onClick={() => {
                 setGlobalFilter("");
                 table.resetColumnFilters();
+                setPagination((prev) => ({
+                  ...prev,
+                  pageIndex: 0,
+                }));
               }}
               className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
             >
@@ -153,6 +188,8 @@ function EmployeeTable() {
 
           </div>
         </div>
+
+        {/* Employee Table */}
         <table className="w-full text-left text-sm">
 
           <thead className="bg-slate-50 text-slate-600">
@@ -183,7 +220,10 @@ function EmployeeTable() {
                         )}
 
                         {!header.column.getIsSorted() && (
-                          <ArrowUpDown size={14} className="text-slate-400" />
+                          <ArrowUpDown
+                            size={14}
+                            className="text-slate-400"
+                          />
                         )}
                       </button>
                     )}
@@ -194,10 +234,14 @@ function EmployeeTable() {
           </thead>
 
           <tbody className="divide-y divide-slate-100">
+
             {table.getRowModel().rows.length === 0 ? (
               <tr>
                 <td colSpan={columns.length}>
-                  <EmptyState title="No employees found" description="Try changing your search or filters"/>
+                  <EmptyState
+                    title="No employees found"
+                    description="Try changing your search or filters."
+                  />
                 </td>
               </tr>
             ) : (
@@ -220,15 +264,19 @@ function EmployeeTable() {
                 </tr>
               ))
             )}
-          </tbody>
 
+          </tbody>
         </table>
+
+        {/* Pagination */}
         <div className="flex flex-col gap-4 border-t border-slate-200 bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
 
           {/* Records Information */}
           <p className="text-sm text-slate-500">
             Showing{" "}
-            {total === 0 ? 0 : pagination.pageIndex * pagination.pageSize + 1}
+            {total === 0
+              ? 0
+              : pagination.pageIndex * pagination.pageSize + 1}
             {" "}to{" "}
             {Math.min(
               (pagination.pageIndex + 1) * pagination.pageSize,
@@ -242,7 +290,9 @@ function EmployeeTable() {
             {/* Page Size */}
             <select
               value={pagination.pageSize}
-              onChange={(e) => table.setPageSize(Number(e.target.value))}
+              onChange={(e) => {
+                table.setPageSize(Number(e.target.value));
+              }}
               className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
             >
               <option value={5}>5 per page</option>
@@ -250,7 +300,7 @@ function EmployeeTable() {
               <option value={20}>20 per page</option>
             </select>
 
-            {/* Previous Button */}
+            {/* Previous */}
             <button
               type="button"
               onClick={() => table.previousPage()}
@@ -262,11 +312,11 @@ function EmployeeTable() {
 
             {/* Page Information */}
             <span className="text-sm text-slate-600">
-              Page {table.getState().pagination.pageIndex + 1} of{" "}
+              Page {pagination.pageIndex + 1} of{" "}
               {table.getPageCount()}
             </span>
 
-            {/* Next Button */}
+            {/* Next */}
             <button
               type="button"
               onClick={() => table.nextPage()}
@@ -278,8 +328,8 @@ function EmployeeTable() {
 
           </div>
         </div>
-      </div>
 
+      </div>
     </div>
   );
 }

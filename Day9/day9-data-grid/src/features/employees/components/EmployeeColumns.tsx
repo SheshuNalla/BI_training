@@ -1,6 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import {format , parseISO} from "date-fns";
-import type { Employee } from "../../types/employee";
+import type { Employee } from "../types/employee";
 
 export const columns: ColumnDef<Employee>[] = [
   {

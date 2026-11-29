@@ -10,9 +10,12 @@ import {
   Cell,
 } from "recharts";
 
-import { employees } from "../../data/employees";
+import { useAllEmployees } from "../../features/employees/hooks/useAllEmployees";
 
 function EmployeeCharts() {
+  const employees = useAllEmployees();
+
+  // Keep your existing chart implementation below.
   const departmentData = Object.entries(
     employees.reduce<Record<string, number>>((result, employee) => {
       result[employee.department] =
@@ -95,5 +98,7 @@ function EmployeeCharts() {
     </div>
   );
 }
+
+
 
 export default EmployeeCharts;

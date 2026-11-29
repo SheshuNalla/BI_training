@@ -1,0 +1,72 @@
+openapi: 3.0.3
+
+info:
+  title: Employee API
+  version: 1.0.0
+
+paths:
+  /employees:
+    get:
+      summary: Get employees
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Employee list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Employee"
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+
+components:
+  schemas:
+    Employee:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - department
+        - designation
+        - salary
+        - joiningDate
+        - status
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        department:
+          type: string
+        designation:
+          type: string
+        salary:
+          type: number
+        joiningDate:
+          type: string
+        status:
+          type: string
+          enum:
+            - Active
+            - Inactive
+            - On Leave

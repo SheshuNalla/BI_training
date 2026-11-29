@@ -1,7 +1,7 @@
-import { employees } from "../data/employees";
+import { employees } from "./employees.mock";
 import type { Employee } from "../types/employee";
 
-interface EmployeeResponse {
+export interface EmployeeResponse {
   data: Employee[];
   total: number;
   limit: number;
@@ -12,12 +12,15 @@ export function getEmployees(
   limit: number,
   offset: number
 ): EmployeeResponse {
-  const data = employees.slice(offset, offset + limit);
-
   return {
-    data,
+    data: employees.slice(offset, offset + limit),
     total: employees.length,
     limit,
     offset,
   };
+}
+
+// New function for charts
+export function getAllEmployees(): Employee[] {
+  return employees;
 }
