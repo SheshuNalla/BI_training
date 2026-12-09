@@ -1,0 +1,12 @@
+export const errorHandler = (err, _req, res, _next) => {
+    console.error(err);
+    const statusCode = err.statusCode || 500;
+    res.status(statusCode).json({
+        success: false,
+        message: statusCode === 500
+            ? "Internal server error"
+            : err.message,
+        data: null,
+    });
+};
+//# sourceMappingURL=error-handler.js.map
