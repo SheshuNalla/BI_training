@@ -387,7 +387,7 @@ export declare function createEmployeeService(repository?: {
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
-    }, "single", Record<"employees", "not-null">, false, "limit" | "where", {
+    }, "single", Record<"employees", "not-null">, false, "where" | "limit", {
         id: string;
         tenantId: string;
         name: string;
@@ -521,14 +521,14 @@ export declare function createEmployeeService(repository?: {
             identity: undefined;
             generated: undefined;
         }, {}, {}>;
-    }>, "limit" | "where">;
+    }>, "where" | "limit">;
     create(data: {
-        createdAt?: Date | undefined;
-        department: string;
-        email: string;
-        id?: string | undefined;
         name: string;
+        email: string;
+        department: string;
         tenantId: string;
+        id?: string | undefined;
+        createdAt?: Date | undefined;
         updatedAt?: Date | undefined;
     }): Omit<import("drizzle-orm/pg-core").PgInsertBase<import("drizzle-orm/pg-core").PgTableWithColumns<{
         name: "employees";
@@ -660,7 +660,7 @@ export declare function createEmployeeService(repository?: {
                 generated: undefined;
             }, {}, {}>;
         };
-        dialect: 'pg';
+        dialect: "pg";
     }>, import("drizzle-orm/node-postgres").NodePgQueryResultHKT, {
         id: import("drizzle-orm/pg-core").PgColumn<{
             name: "id";
@@ -788,21 +788,21 @@ export declare function createEmployeeService(repository?: {
             generated: undefined;
         }, {}, {}>;
     }, {
-        createdAt: Date;
-        department: string;
-        email: string;
         id: string;
         name: string;
-        tenantId: string;
+        email: string;
+        department: string;
+        createdAt: Date;
         updatedAt: Date;
+        tenantId: string;
     }, false, "returning">, "returning">;
     update(tenantId: string, id: string, data: Partial<{
-        createdAt?: Date | undefined;
-        department: string;
-        email: string;
-        id?: string | undefined;
         name: string;
+        email: string;
+        department: string;
         tenantId: string;
+        id?: string | undefined;
+        createdAt?: Date | undefined;
         updatedAt?: Date | undefined;
     }>): Omit<import("drizzle-orm/pg-core").PgUpdateBase<import("drizzle-orm/pg-core").PgTableWithColumns<{
         name: "employees";
@@ -934,7 +934,7 @@ export declare function createEmployeeService(repository?: {
                 generated: undefined;
             }, {}, {}>;
         };
-        dialect: 'pg';
+        dialect: "pg";
     }>, import("drizzle-orm/node-postgres").NodePgQueryResultHKT, undefined, {
         id: import("drizzle-orm/pg-core").PgColumn<{
             name: "id";
@@ -1069,7 +1069,7 @@ export declare function createEmployeeService(repository?: {
         department: string;
         createdAt: Date;
         updatedAt: Date;
-    }, Record<"employees", "not-null">, [], false, "fullJoin" | "innerJoin" | "leftJoin" | "returning" | "rightJoin" | "where">, "fullJoin" | "innerJoin" | "leftJoin" | "returning" | "rightJoin" | "where">;
+    }, Record<"employees", "not-null">, [], false, "where" | "leftJoin" | "rightJoin" | "innerJoin" | "fullJoin" | "returning">, "where" | "leftJoin" | "rightJoin" | "innerJoin" | "fullJoin" | "returning">;
     delete(tenantId: string, id: string): Omit<import("drizzle-orm/pg-core").PgDeleteBase<import("drizzle-orm/pg-core").PgTableWithColumns<{
         name: "employees";
         schema: undefined;
@@ -1200,7 +1200,7 @@ export declare function createEmployeeService(repository?: {
                 generated: undefined;
             }, {}, {}>;
         };
-        dialect: 'pg';
+        dialect: "pg";
     }>, import("drizzle-orm/node-postgres").NodePgQueryResultHKT, {
         id: import("drizzle-orm/pg-core").PgColumn<{
             name: "id";
@@ -1328,14 +1328,14 @@ export declare function createEmployeeService(repository?: {
             generated: undefined;
         }, {}, {}>;
     }, {
-        createdAt: Date;
-        department: string;
-        email: string;
         id: string;
         name: string;
-        tenantId: string;
+        email: string;
+        department: string;
+        createdAt: Date;
         updatedAt: Date;
-    }, false, "returning" | "where">, "returning" | "where">;
+        tenantId: string;
+    }, false, "where" | "returning">, "where" | "returning">;
 }, audit?: typeof writeAudit): {
     getAll: (tenantId: string) => Omit<import("drizzle-orm/pg-core").PgSelectBase<"employees", {
         id: import("drizzle-orm/pg-core").PgColumn<{
@@ -1613,13 +1613,13 @@ export declare function createEmployeeService(repository?: {
         email: string;
         department: string;
     }, actorId: string): Promise<{
-        createdAt: Date;
-        department: string;
-        email: string;
         id: string;
         name: string;
-        tenantId: string;
+        email: string;
+        department: string;
+        createdAt: Date;
         updatedAt: Date;
+        tenantId: string;
     }>;
     update(tenantId: string, id: string, data: {
         name?: string;
@@ -1635,13 +1635,13 @@ export declare function createEmployeeService(repository?: {
         updatedAt: Date;
     }>;
     delete(tenantId: string, id: string, actorId: string): Promise<{
-        createdAt: Date;
-        department: string;
-        email: string;
         id: string;
         name: string;
-        tenantId: string;
+        email: string;
+        department: string;
+        createdAt: Date;
         updatedAt: Date;
+        tenantId: string;
     }>;
 };
 export declare const employeeService: {
@@ -1921,13 +1921,13 @@ export declare const employeeService: {
         email: string;
         department: string;
     }, actorId: string): Promise<{
-        createdAt: Date;
-        department: string;
-        email: string;
         id: string;
         name: string;
-        tenantId: string;
+        email: string;
+        department: string;
+        createdAt: Date;
         updatedAt: Date;
+        tenantId: string;
     }>;
     update(tenantId: string, id: string, data: {
         name?: string;
@@ -1943,12 +1943,12 @@ export declare const employeeService: {
         updatedAt: Date;
     }>;
     delete(tenantId: string, id: string, actorId: string): Promise<{
-        createdAt: Date;
-        department: string;
-        email: string;
         id: string;
         name: string;
-        tenantId: string;
+        email: string;
+        department: string;
+        createdAt: Date;
         updatedAt: Date;
+        tenantId: string;
     }>;
 };

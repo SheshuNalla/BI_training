@@ -7,8 +7,9 @@ export const errorHandler: ErrorRequestHandler = (
   error,
   _req,
   res,
-  _next
+  next
 ) => {
+  void next
   if (error instanceof ZodError) {
     return res.status(400).json({
       success: false,

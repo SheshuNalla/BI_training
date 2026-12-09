@@ -1,6 +1,7 @@
 import { ZodError } from "zod";
 import { AppError } from "../utils/app-error.js";
-export const errorHandler = (error, _req, res, _next) => {
+export const errorHandler = (error, _req, res, next) => {
+    void next;
     if (error instanceof ZodError) {
         return res.status(400).json({
             success: false,

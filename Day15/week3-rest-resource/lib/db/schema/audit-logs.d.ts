@@ -147,5 +147,5 @@ export declare const auditLogs: import("drizzle-orm/pg-core").PgTableWithColumns
             generated: undefined;
         }, {}, {}>;
     };
-    dialect: 'pg';
+    dialect: "pg";
 }>;
