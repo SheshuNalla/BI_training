@@ -4,7 +4,6 @@ import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
 import type { Employee } from "../types/employee.types";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -46,33 +45,6 @@ export const getEmployeeColumns = ({
   {
     accessorKey: "department",
     header: "Department",
-  },
-  {
-    accessorKey: "role",
-    header: "Role",
-  },
-  {
-    accessorKey: "status",
-    header: "Status",
-    cell: ({ row }) => (
-      <Badge
-        variant={
-          row.original.status === "Active" ? "default" : "secondary"
-        }
-      >
-        {row.original.status}
-      </Badge>
-    ),
-  },
-  {
-    accessorKey: "salary",
-    header: "Salary",
-    cell: ({ row }) =>
-      new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 0,
-      }).format(row.original.salary),
   },
   {
     id: "actions",

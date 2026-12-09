@@ -9,6 +9,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.get("/api-docs.json", (_req, res) => {
+  res.json(swaggerDocument);
+});
 app.use(
   "/api-docs",
   swaggerUi.serve,

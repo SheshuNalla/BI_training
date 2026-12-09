@@ -22,6 +22,8 @@ const swaggerDocument: OpenAPIV3.Document = {
   tags: employeeOpenApi.tags,
 
   paths: employeeOpenApi.paths as OpenAPIV3.PathsObject,
+
+  components: employeeOpenApi.components as OpenAPIV3.ComponentsObject,
 };
 
 export { swaggerUi, swaggerDocument };

@@ -1,4 +1,37 @@
 
+const employeeSchema = {
+  type: "object",
+  required: ["id", "name", "email", "department", "createdAt", "updatedAt"],
+  properties: {
+    id: { type: "string", format: "uuid" },
+    name: { type: "string" },
+    email: { type: "string", format: "email" },
+    department: { type: "string" },
+    createdAt: { type: "string", format: "date-time" },
+    updatedAt: { type: "string", format: "date-time" },
+  },
+};
+
+const successEmployeeSchema = {
+  type: "object",
+  required: ["success", "message", "data"],
+  properties: {
+    success: { type: "boolean", enum: [true] },
+    message: { type: "string" },
+    data: { $ref: "#/components/schemas/Employee" },
+  },
+};
+
+const errorSchema = {
+  type: "object",
+  required: ["success", "message", "data"],
+  properties: {
+    success: { type: "boolean", enum: [false] },
+    message: { type: "string" },
+    data: { type: "object", nullable: true },
+  },
+};
+
 export const employeeOpenApi = {
   tags: [
     {
@@ -6,6 +39,47 @@ export const employeeOpenApi = {
       description: "Employee resource operations",
     },
   ],
+
+  components: {
+    schemas: {
+      Employee: employeeSchema,
+
+      CreateEmployee: {
+        type: "object",
+        required: ["name", "email", "department"],
+        properties: {
+          name: { type: "string" },
+          email: { type: "string", format: "email" },
+          department: { type: "string" },
+        },
+      },
+
+      UpdateEmployee: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          email: { type: "string", format: "email" },
+          department: { type: "string" },
+        },
+      },
+
+      EmployeeListResponse: {
+        type: "object",
+        required: ["success", "message", "data"],
+        properties: {
+          success: { type: "boolean", enum: [true] },
+          message: { type: "string" },
+          data: {
+            type: "array",
+            items: { $ref: "#/components/schemas/Employee" },
+          },
+        },
+      },
+
+      EmployeeResponse: successEmployeeSchema,
+      ErrorResponse: errorSchema,
+    },
+  },
 
   paths: {
     "/api/employees": {
@@ -15,6 +89,13 @@ export const employeeOpenApi = {
         responses: {
           "200": {
             description: "Employees retrieved successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/EmployeeListResponse",
+                },
+              },
+            },
           },
         },
       },
@@ -27,20 +108,32 @@ export const employeeOpenApi = {
           content: {
             "application/json": {
               schema: {
-                type: "object",
-                required: ["name", "email", "department"],
-                properties: {
-                  name: { type: "string" },
-                  email: { type: "string", format: "email" },
-                  department: { type: "string" },
-                },
+                $ref: "#/components/schemas/CreateEmployee",
               },
             },
           },
         },
         responses: {
-          "201": { description: "Employee created" },
-          "400": { description: "Invalid employee data" },
+          "201": {
+            description: "Employee created",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/EmployeeResponse",
+                },
+              },
+            },
+          },
+          "400": {
+            description: "Invalid employee data",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/ErrorResponse",
+                },
+              },
+            },
+          },
         },
       },
     },
@@ -59,8 +152,26 @@ export const employeeOpenApi = {
         tags: ["Employees"],
         summary: "Get employee by ID",
         responses: {
-          "200": { description: "Employee retrieved" },
-          "404": { description: "Employee not found" },
+          "200": {
+            description: "Employee retrieved",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/EmployeeResponse",
+                },
+              },
+            },
+          },
+          "404": {
+            description: "Employee not found",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/ErrorResponse",
+                },
+              },
+            },
+          },
         },
       },
 
@@ -72,20 +183,42 @@ export const employeeOpenApi = {
           content: {
             "application/json": {
               schema: {
-                type: "object",
-                properties: {
-                  name: { type: "string" },
-                  email: { type: "string", format: "email" },
-                  department: { type: "string" },
-                },
+                $ref: "#/components/schemas/UpdateEmployee",
               },
             },
           },
         },
         responses: {
-          "200": { description: "Employee updated" },
-          "400": { description: "Invalid employee data" },
-          "404": { description: "Employee not found" },
+          "200": {
+            description: "Employee updated",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/EmployeeResponse",
+                },
+              },
+            },
+          },
+          "400": {
+            description: "Invalid employee data",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/ErrorResponse",
+                },
+              },
+            },
+          },
+          "404": {
+            description: "Employee not found",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/ErrorResponse",
+                },
+              },
+            },
+          },
         },
       },
 
@@ -93,8 +226,26 @@ export const employeeOpenApi = {
         tags: ["Employees"],
         summary: "Delete employee",
         responses: {
-          "200": { description: "Employee deleted" },
-          "404": { description: "Employee not found" },
+          "200": {
+            description: "Employee deleted",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/EmployeeResponse",
+                },
+              },
+            },
+          },
+          "404": {
+            description: "Employee not found",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/ErrorResponse",
+                },
+              },
+            },
+          },
         },
       },
     },

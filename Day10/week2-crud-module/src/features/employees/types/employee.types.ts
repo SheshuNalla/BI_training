@@ -1,25 +1,13 @@
-export type EmployeeRole = "Admin" | "Manager" | "Employee";
+import type {
+  Employee,
+  CreateEmployee,
+  UpdateEmployee,
+} from "./generated";
 
-export type EmployeeStatus = "Active" | "Inactive";
+export type {
+  Employee,
+};
 
-export type Department =
-  | "Engineering"
-  | "HR"
-  | "Marketing"
-  | "Finance"
-  | "Design";
+export type CreateEmployeeInput = CreateEmployee;
 
-export interface Employee {
-  id: string;
-  name: string;
-  email: string;
-  department: Department;
-  role: EmployeeRole;
-  status: EmployeeStatus;
-  salary: number;
-  joiningDate: string;
-}
-
-export type CreateEmployeeInput = Omit<Employee, "id">;
-
-export type UpdateEmployeeInput = Partial<CreateEmployeeInput>;
+export type UpdateEmployeeInput = UpdateEmployee;
